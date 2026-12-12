@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "metricool"
 OUT = ROOT / "data" / "historias-stats.json"
-LAUNCH = "2026-10-04"  # first day with real publishing volume
+CHANNEL_LAUNCH = "2026-09-26"  # YouTube channel launch: drives "launched" and the days-live count
+LAUNCH = "2026-10-04"  # first day with real publishing volume: start of the chart window
 
 # Order matters: it maps the columns of the raw Metricool response.
 EVOLUTION_METRICS = [
@@ -210,12 +211,12 @@ def main():
     stats = {
         "updated": updated,
         "asOf": as_of,  # Metricool lags a day: the data describes the day before the run
-        "launched": LAUNCH,
+        "launched": CHANNEL_LAUNCH,
         "source": "Metricool",
         "totals": {
             "followers": sum(p["followers"] for p in platforms),
             "views": sum(p["views"] for p in platforms),
-            "days": (datetime.fromisoformat(as_of).date() - start).days + 1,  # launch day counts as day 1
+            "days": (datetime.fromisoformat(as_of).date() - datetime.fromisoformat(CHANNEL_LAUNCH).date()).days + 1,  # launch day counts as day 1
         },
         "platforms": platforms,
         "topVideos": [
