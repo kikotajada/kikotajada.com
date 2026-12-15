@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Historias de Pasta — Kiko Tajada</title>
-  <meta name="description" content="Historias de Pasta: an animated personal-finance channel for Spain, with live followers and views across Instagram, TikTok, YouTube and Facebook." />
+  <meta name="description" content="Historias de Pasta: an animated personal-finance channel for Spain. 4.9M views and 17,918 followers across Instagram, TikTok, YouTube and Facebook." />
   <link rel="icon" type="image/png" href="/assets/favicon-historias.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kikotajada.com/historias-de-pasta/" />
   <meta property="og:title" content="Historias de Pasta — Kiko Tajada" />
-  <meta property="og:description" content="An animated personal-finance channel for Spain: money lessons told as stories. Live views and followers across Instagram, TikTok, YouTube and Facebook." />
+  <meta property="og:description" content="An animated personal-finance channel for Spain: money lessons told as stories. 4.9M views and 17,918 followers across Instagram, TikTok, YouTube and Facebook." />
   <meta property="og:image" content="https://kikotajada.com/assets/og-historias-de-pasta.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -153,6 +153,23 @@
       font-variant-numeric: tabular-nums;
     }
     .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 0.25rem; }
+    .kpi-delta { font-size: 12px; font-weight: 600; color: #1a7f4b; margin-top: 0.35rem; min-height: 1.6em; font-variant-numeric: tabular-nums; }
+    .kpi-delta span { font-weight: 400; color: var(--faint); }
+
+    /* ── Featured episode ── */
+    .feature { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: var(--ink); cursor: pointer; }
+    .feature img, .feature iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%); pointer-events: none; }
+    .feature.playing::after, .feature.playing .feature-play, .feature.playing .feature-cap { display: none; }
+    .feature-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: #f2b33d; display: grid; place-items: center; z-index: 1; transition: transform 0.15s; }
+    .feature:hover .feature-play { transform: scale(1.06); }
+    .feature:focus-visible { outline: 3px solid #f2b33d; outline-offset: 3px; }
+    .feature-play svg { width: 26px; height: 26px; fill: var(--ink); margin-left: 3px; }
+    .feature-cap { position: absolute; left: 1rem; right: 1rem; bottom: 0.85rem; z-index: 1; color: #fff; text-align: left; font-family: var(--font); }
+    .feature-cap strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+    .feature-cap span { font-size: 12px; color: #e6dfcf; }
+    .feature-note { font-size: 12px; color: var(--faint); margin-top: 0.6rem; }
+    .feature-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
 
     /* ── Platform cards ── */
     .platforms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1rem; }
@@ -245,7 +262,14 @@
     .prose p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 0.9rem; }
     .prose strong { color: var(--text); font-weight: 600; }
     .cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
-    .cast-item { background: var(--accent-bg); border: 1px solid #f0d080; border-radius: 12px; padding: 1rem 1.1rem; }
+    .cast-item { background: var(--accent-bg); border: 1px solid #f0d080; border-radius: 12px; padding: 1rem 1.1rem 0; display: grid; grid-template-columns: 62px 1fr; gap: 0.9rem; align-items: end; overflow: hidden; }
+    .cast-item img { width: 62px; height: auto; display: block; align-self: end; }
+    .cast-item > div { align-self: start; padding-bottom: 1rem; }
+    .poses { margin-top: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--white); padding: 1.1rem 1.1rem 0.9rem; }
+    .poses-row { display: flex; justify-content: space-around; align-items: flex-end; gap: 0.5rem; }
+    .poses-row img { height: 150px; width: auto; min-width: 0; flex: 0 1 auto; }
+    .poses figcaption { font-size: 12px; color: var(--muted); margin-top: 0.8rem; text-align: center; }
+    @media (max-width: 560px) { .poses-row img { height: 96px; } .poses-row img:nth-child(n+5) { display: none; } }
     .cast-name { font-size: 15px; font-weight: 700; margin-bottom: 0.2rem; }
     .cast-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
 
@@ -307,7 +331,7 @@
     <div class="hero">
       <img class="hero-logo" src="/projects/historiasdepasta-logo.png" alt="Historias de Pasta logo" width="104" height="104" />
       <div>
-        <div class="hero-kicker">My side project · since October 2026</div>
+        <div class="hero-kicker">My side project · since September 2026</div>
         <h1>Historias de Pasta</h1>
         <p>An animated personal-finance channel for Spain. Recurring characters, real fact-checked numbers, and money lessons told as stories, in Spanish, on Instagram, TikTok, YouTube and Facebook.</p>
         <div class="hero-links">
@@ -316,29 +340,43 @@
         </div>
       </div>
     </div>
+    <!-- Featured episode -->
+    <section>
+      <h2 class="section-label">Watch an episode</h2>
+      <button class="feature" id="feature" type="button" data-video="ns3nBYqZciw" aria-label="Play the episode: ¿Por qué todo el mundo parece más rico que tú?">
+        <img src="https://i.ytimg.com/vi/ns3nBYqZciw/sddefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" />
+        <span class="feature-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="feature-cap"><strong lang="es">¿Por qué todo el mundo parece más rico que tú? (y casi nadie lo es)</strong><span id="featureMeta">The most-watched episode · 10 min · in Spanish</span></span>
+      </button>
+      <p class="feature-note">Why everyone looks richer than you, and almost nobody is. Plays here from YouTube, or <a href="https://www.youtube.com/watch?v=ns3nBYqZciw" target="_blank" rel="noopener">open it on YouTube ↗</a></p>
+    </section>
+
 
     <!-- Dashboard -->
     <section id="numbers">
       <h2 class="section-label">
         <span>The numbers</span>
-        <span class="live" id="updated">Loading…</span>
+        <span class="live" id="updated">Data as of 14 December 2026</span>
       </h2>
 
       <div class="kpis">
         <div class="kpi">
           <div class="kpi-label">Views</div>
-          <div class="kpi-value" id="kpiViews">—</div>
+          <div class="kpi-value" id="kpiViews">4.9M</div>
           <div class="kpi-sub">across all platforms</div>
+          <div class="kpi-delta" id="kpiViewsDelta"></div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Followers</div>
-          <div class="kpi-value" id="kpiFollowers">—</div>
+          <div class="kpi-value" id="kpiFollowers">17,918</div>
           <div class="kpi-sub" id="kpiFollowersSub">across 4 platforms</div>
+          <div class="kpi-delta" id="kpiFollowersDelta"></div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Days live</div>
-          <div class="kpi-value" id="kpiDays">—</div>
+          <div class="kpi-value" id="kpiDays">80</div>
           <div class="kpi-sub" id="kpiDaysSub">since launch</div>
+          <div class="kpi-delta"></div>
         </div>
       </div>
 
@@ -377,16 +415,19 @@
       </div>
       <div class="cast">
         <div class="cast-item">
-          <div class="cast-name">Dani</div>
-          <div class="cast-desc">Makes the mistakes so you don't have to: the revolving card, the expensive bank fund, the margin loan.</div>
+          <img src="img/dani.webp" alt="Dani, a young man in glasses and a mustard hoodie" width="131" height="440" loading="lazy" />
+          <div><div class="cast-name">Dani</div>
+          <div class="cast-desc">Makes the mistakes so you don't have to: the revolving card, the expensive bank fund, the margin loan.</div></div>
         </div>
         <div class="cast-item">
-          <div class="cast-name">María</div>
-          <div class="cast-desc">Dani's sister. Started investing ten years earlier, and compound interest did the rest.</div>
+          <img src="img/maria.webp" alt="María, a young woman with a ponytail and a denim jacket" width="148" height="440" loading="lazy" />
+          <div><div class="cast-name">María</div>
+          <div class="cast-desc">Dani's sister. Started investing ten years earlier, and compound interest did the rest.</div></div>
         </div>
         <div class="cast-item">
-          <div class="cast-name">Paco</div>
-          <div class="cast-desc">The narrator and the explainer. When Dani gets into trouble, Paco steps in to break down the numbers.</div>
+          <img src="img/paco.webp" alt="Paco, an older man with a grey beard, glasses and a teal cardigan, holding a marker" width="147" height="440" loading="lazy" />
+          <div><div class="cast-name">Paco</div>
+          <div class="cast-desc">The narrator and the explainer. When Dani gets into trouble, Paco steps in to break down the numbers.</div></div>
         </div>
       </div>
     </section>
@@ -418,6 +459,17 @@
           <div class="step-desc">Scheduling and analytics through Metricool. The same numbers feed the dashboard above and the next round of scripts.</div>
         </div>
       </div>
+      <figure class="poses">
+        <div class="poses-row">
+          <img src="img/dani.webp" alt="Dani standing, neutral" width="131" height="440" loading="lazy" />
+          <img src="img/dani-pensando.webp" alt="Dani thinking" width="125" height="440" loading="lazy" />
+          <img src="img/dani-sorpresa.webp" alt="Dani pointing, surprised" width="208" height="440" loading="lazy" />
+          <img src="img/dani-orgulloso.webp" alt="Dani proud, thumbs up" width="146" height="440" loading="lazy" />
+          <img src="img/dani-facepalm.webp" alt="Dani facepalming" width="146" height="440" loading="lazy" />
+          <img src="img/dani-triste.webp" alt="Dani sad" width="130" height="440" loading="lazy" />
+        </div>
+        <figcaption>One saved character, a library of poses: the same Dani in every scene, on every platform.</figcaption>
+      </figure>
       <div class="tags">
         <span class="tag">Claude</span>
         <span class="tag">ElevenLabs</span>
@@ -454,6 +506,13 @@
     const short = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+    // Featured episode: load the YouTube player only when asked for
+    document.getElementById('feature').addEventListener('click', function () {
+      if (this.classList.contains('playing')) return;
+      this.classList.add('playing');
+      this.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${this.dataset.video}?autoplay=1&rel=0" title="Historias de Pasta episode" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+    });
+
     fetch('/data/historias-stats.json', { cache: 'no-cache' })
       .then(r => r.json())
       .then(render)
@@ -478,6 +537,27 @@
       countUp(document.getElementById('kpiFollowers'), s.totals.followers, false);
       countUp(document.getElementById('kpiDays'), s.totals.days, false);
       document.getElementById('kpiDaysSub').textContent = 'since launch on ' + short(s.launched);
+
+      // What changed in the last 7 days
+      const dayBefore = (iso, n) => new Date(new Date(iso + 'T12:00:00Z').getTime() - n * 864e5).toISOString().slice(0, 10);
+      const vDays = s.platforms[0].viewsSeries.map(d => d[0]);
+      const v7 = s.platforms.reduce((a, p) => a + p.viewsSeries.slice(-7).reduce((b, d) => b + (d[1] || 0), 0), 0);
+      if (v7 > 0) document.getElementById('kpiViewsDelta').innerHTML =
+        `+${fmtCompact.format(v7)} <span>in the 7 days to ${short(vDays[vDays.length - 1])}</span>`;
+      const f7 = s.platforms.reduce((a, p) => {
+        const fs = p.followersSeries;
+        if (!fs.length) return a;
+        const cut = dayBefore(fs[fs.length - 1][0], 7);
+        const prev = fs.filter(d => d[0] <= cut).pop();
+        return a + (prev ? fs[fs.length - 1][1] - prev[1] : 0);
+      }, 0);
+      if (f7 > 0) document.getElementById('kpiFollowersDelta').innerHTML =
+        `+${fmtFull.format(f7)} <span>in the last 7 days</span>`;
+
+      // Featured episode: live view count
+      const feat = document.getElementById('feature');
+      const fv = s.topVideos.find(v => (v.url || '').includes(feat.dataset.video));
+      if (fv) document.getElementById('featureMeta').textContent = `${fmtCompact.format(fv.views)} views on YouTube · 10 min · in Spanish`;
 
       // Platform cards
       document.getElementById('platforms').innerHTML = s.platforms.map(p => `

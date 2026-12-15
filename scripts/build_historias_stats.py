@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "metricool"
 OUT = ROOT / "data" / "historias-stats.json"
+PAGE = ROOT / "historias-de-pasta" / "index.html"
+TOP_N = 5
 CHANNEL_LAUNCH = "2026-09-26"  # YouTube channel launch: drives "launched" and the days-live count
 LAUNCH = "2026-10-04"  # first day with real publishing volume: start of the chart window
 
@@ -43,6 +45,10 @@ TIKTOK_POST_METRICS = ["TKPO01", "TKPO05", "TKPO07"]  # published date, descript
 #   instagram_views.json  ["IGRE01","IGRE23","IGRE06"]
 #   facebook_views.json   ["FBRE01","FBRE10","FBRE06"]
 #   youtube_views.json    ["YTVP01","YTVP06","YTVP05"]
+# Fresh thumbnails for the top videos (Instagram/Facebook CDN links are signed and expire within weeks):
+#   top_thumbs.json  rows of [date, views, url, thumb], fetched per top-video date with
+#   ["IGRE01","IGRE23","IGRE06","IGRE05"] (Instagram) or ["FBRE01","FBRE10","FBRE06","FBRE04"] (Facebook).
+#   Matched on url; overrides the catalog thumbnail.
 # The reels/videos/links files above are a static catalog (titles, thumbnails); refresh them
 # occasionally to pick up captions of new videos. New videos only in a *_views file still rank.
 VIDEO_FILES = [
@@ -74,6 +80,8 @@ def clean_title(desc, limit=72):
     """Headline of a TikTok caption: the text before the first emoji or hashtag word."""
     t = re.sub(r"^\s*Replying to @\S+\s*", "", desc)
     t = re.split(r"\s#[^\d\W]|Contenido educativo|Educativo,|Ejemplo ilustrativo", t)[0]
+    # "Este es Dani 🏦 Ahorra, …": skip the series intro so the title is the story, not the intro
+    t = re.sub(r"^\s*Est[ea] es \w+\s*[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]+\s*", "", t)
     # cut at the first emoji (captions use them as separators)
     t = re.split(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F]|\\ud83", t)[0]
     t = re.sub(r"\s+", " ", t).strip(" .,:;")
@@ -98,6 +106,38 @@ def better_thumb(thumb, url):
     if m and "youtube.com" in (url or ""):
         return f"https://i.ytimg.com/vi/{m.group(1)}/mqdefault.jpg"
     return thumb or None
+
+
+def compact(n):
+    """4925528 -> '4.9M', 465147 -> '465.1K' (matches the page's Intl compact format)."""
+    for div, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if n >= div:
+            return f"{n / div:.1f}".rstrip("0").rstrip(".") + suf
+    return str(n)
+
+
+def bake(stats):
+    """Write the headline numbers into the page itself, so they show without JavaScript
+    and in link previews. Only touches the marked spots; a missing spot is skipped."""
+    if not PAGE.exists():
+        return
+    t = html = PAGE.read_text()
+    tot = stats["totals"]
+    as_of = datetime.fromisoformat(stats["asOf"]).date()
+    spots = {
+        "kpiViews": compact(tot["views"]),
+        "kpiFollowers": f"{tot['followers']:,}",
+        "kpiDays": str(tot["days"]),
+        "updated": f"Data as of {as_of.day} {as_of.strftime('%B %Y')}",
+    }
+    for el, val in spots.items():
+        t, n = re.subn(rf'(id="{el}"[^>]*>)[^<]*(<)', lambda m: m.group(1) + val + m.group(2), t, count=1)
+        if not n:
+            print(f"bake: #{el} not found in {PAGE.name}, skipped")
+    phrase = f"{compact(tot['views'])} views and {tot['followers']:,} followers"
+    t = re.sub(r"[\d.,]+[KMB]? views and [\d,]+ followers", phrase, t)
+    if t != html:
+        PAGE.write_text(t)
 
 
 def main():
@@ -207,7 +247,15 @@ def main():
         for k, (d, views, url) in fresh.items():
             if k not in seen:
                 videos.append({"date": d, "title": "", "views": views, "platform": pname, "url": url, "thumb": None})
-    top = sorted(videos, key=lambda r: -float(r["views"]))[:3]
+    tf = RAW / "top_thumbs.json"
+    if tf.exists():
+        fresh_thumbs = {clean_url(r[2]): r[3] for r in json.loads(tf.read_text()).get("rows", [])
+                        if r and len(r) >= 4 and r[2] and r[3]}
+        for v in videos:
+            k = clean_url(v.get("url"))
+            if k in fresh_thumbs:
+                v["thumb"] = fresh_thumbs[k]
+    top = sorted(videos, key=lambda r: -float(r["views"]))[:TOP_N]
     stats = {
         "updated": updated,
         "asOf": as_of,  # Metricool lags a day: the data describes the day before the run
@@ -228,6 +276,7 @@ def main():
                  "YouTube and Facebook report views per day. Platforms report with a 1–2 day lag.",
     }
     OUT.write_text(json.dumps(stats, ensure_ascii=False, indent=1))
+    bake(stats)
     t = stats["totals"]
     print(f"wrote {OUT.relative_to(ROOT)}: {t['followers']} followers, {t['views']} views, window {window[0]}→{window[-1]}")
 
